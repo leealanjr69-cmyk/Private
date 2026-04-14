@@ -1,0 +1,179 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{max-width:680px;margin:0 auto;padding:2rem 1rem}
+.header{text-align:center;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.logo{width:48px;height:48px;border-radius:50%;background:#1a56db;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.logo svg{width:24px;height:24px;fill:white}
+h1{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:0.5rem}
+.subtitle{font-size:14px;color:var(--color-text-secondary);line-height:1.6;max-width:500px;margin:0 auto}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;margin-bottom:1rem}
+.greeting{font-size:15px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:1.5rem;font-style:italic}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:500;color:var(--color-text-secondary)}
+input,select{width:100%;padding:8px 12px;font-size:14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);height:36px}
+input:focus,select:focus{outline:none;box-shadow:0 0 0 2px #1a56db44;border-color:#1a56db}
+.bank-section{margin-top:1.5rem;padding-top:1.5rem;border-top:0.5px solid var(--color-border-tertiary)}
+.bank-label{font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px}
+.banks{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.bank-opt{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-text-primary);background:var(--color-background-primary);transition:border-color 0.15s}
+.bank-opt:hover{border-color:#1a56db;background:var(--color-background-secondary)}
+.bank-opt.selected{border-color:#1a56db;background:#e6f1fb;color:#0c447c}
+.bank-dot{width:10px;height:10px;border-radius:50%;background:currentColor;opacity:0.5}
+.bank-opt.selected .bank-dot{opacity:1}
+.submit-btn{width:100%;margin-top:1.5rem;padding:10px;font-size:15px;font-weight:500;background:#1a56db;color:white;border:none;border-radius:var(--border-radius-md);cursor:pointer;transition:background 0.15s}
+.submit-btn:hover{background:#1648c0}
+.submit-btn:active{transform:scale(0.99)}
+.note{font-size:12px;color:var(--color-text-tertiary);text-align:center;margin-top:1rem}
+.error{font-size:12px;color:var(--color-text-danger);margin-top:4px;display:none}
+.field.err input,.field.err select{border-color:var(--color-border-danger)}
+.field.err .error{display:block}
+.required{color:#e24b4a}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.field.full{grid-column:1}}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">Refund request form — fill in your details and select your bank to be redirected to its login page.</h2>
+
+<div class="header">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+  </div>
+  <h1>Refund Request Form</h1>
+  <p class="subtitle">Please complete the form below. You will be redirected to your bank's secure login page to complete the refund process.</p>
+</div>
+
+<div class="card">
+  <p class="greeting">Hello, I hereby request to get my refund which has been charged. My basic information is as follows:</p>
+
+  <div class="grid">
+    <div class="field full" id="f-name">
+      <label>Full Name <span class="required">*</span></label>
+      <input type="text" id="fullname" placeholder="e.g. Jane Doe" />
+      <span class="error">Please enter your full name.</span>
+    </div>
+
+    <div class="field full" id="f-email">
+      <label>Email Address <span class="required">*</span></label>
+      <input type="email" id="email" placeholder="you@example.com" />
+      <span class="error">Please enter a valid email address.</span>
+    </div>
+
+    <div class="field full" id="f-billing">
+      <label>Billing Address <span class="required">*</span></label>
+      <input type="text" id="billing" placeholder="Street, City, State" />
+      <span class="error">Please enter your billing address.</span>
+    </div>
+
+    <div class="field" id="f-zip">
+      <label>Zip Code <span class="required">*</span></label>
+      <input type="text" id="zip" placeholder="12345" maxlength="10" />
+      <span class="error">Please enter a zip code.</span>
+    </div>
+
+    <div class="field" id="f-home">
+      <label>Home Phone Number <span class="required">*</span></label>
+      <input type="tel" id="homephone" placeholder="(555) 000-0000" />
+      <span class="error">Please enter a home phone number.</span>
+    </div>
+
+    <div class="field" id="f-cell">
+      <label>Cell Phone Number <span class="required">*</span></label>
+      <input type="tel" id="cellphone" placeholder="(555) 000-0000" />
+      <span class="error">Please enter a cell phone number.</span>
+    </div>
+
+    <div class="field" id="f-date">
+      <label>Refund Date <span class="required">*</span></label>
+      <input type="date" id="refunddate" />
+      <span class="error">Please select a refund date.</span>
+    </div>
+
+    <div class="field" id="f-amount">
+      <label>Refund Amount ($) <span class="required">*</span></label>
+      <input type="number" id="refundamount" placeholder="0.00" min="0" step="0.01" />
+      <span class="error">Please enter the refund amount.</span>
+    </div>
+
+    <div class="field full" id="f-code">
+      <label>Refund Code <span class="required">*</span></label>
+      <input type="text" id="refundcode" placeholder="e.g. RFC-202400001" />
+      <span class="error">Please enter your refund code.</span>
+    </div>
+  </div>
+
+  <div class="bank-section">
+    <p class="bank-label">Bank Name — select your bank to be redirected after submission <span class="required">*</span></p>
+    <div class="banks" id="bank-grid"></div>
+    <div id="f-bank" style="margin-top:4px"><span class="error" style="display:none" id="bank-err">Please select your bank.</span></div>
+  </div>
+
+  <button class="submit-btn" onclick="handleSubmit()">Submit Refund Request</button>
+  <p class="note">Thank you. You will be securely redirected to your bank's login page to complete this request.</p>
+</div>
+</div>
+
+<script>
+const banks = [
+  {name:"Chase",url:"https://www.chase.com/personal/banking/online-banking"},
+  {name:"Bank of America",url:"https://www.bankofamerica.com/online-banking/sign-in/"},
+  {name:"Wells Fargo",url:"https://www.wellsfargo.com/"},
+  {name:"Citibank",url:"https://online.citi.com/US/login.do"},
+  {name:"Capital One",url:"https://www.capitalone.com/"},
+  {name:"US Bank",url:"https://onlinebanking.usbank.com/"},
+  {name:"TD Bank",url:"https://www.tdbank.com/"},
+  {name:"PNC Bank",url:"https://www.pnc.com/"},
+  {name:"Ally Bank",url:"https://www.ally.com/"},
+  {name:"Other Bank",url:"https://www.fdic.gov/bank/individual/failed/banklist.html"}
+];
+
+let selected = null;
+
+const grid = document.getElementById('bank-grid');
+banks.forEach((b,i) => {
+  const el = document.createElement('button');
+  el.className = 'bank-opt';
+  el.innerHTML = `<span class="bank-dot"></span>${b.name}`;
+  el.onclick = () => {
+    document.querySelectorAll('.bank-opt').forEach(x=>x.classList.remove('selected'));
+    el.classList.add('selected');
+    selected = b;
+    document.getElementById('bank-err').style.display='none';
+  };
+  grid.appendChild(el);
+});
+
+function validate(id, check) {
+  const field = document.getElementById('f-'+id);
+  const input = document.getElementById(id);
+  const val = input ? input.value.trim() : '';
+  const ok = check(val);
+  if(field) field.classList.toggle('err', !ok);
+  return ok;
+}
+
+function handleSubmit() {
+  let ok = true;
+  ok = validate('name', v=>v.length>1) && ok;
+  ok = validate('email', v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) && ok;
+  ok = validate('billing', v=>v.length>3) && ok;
+  ok = validate('zip', v=>v.length>3) && ok;
+  ok = validate('home', v=>v.length>6) && ok;
+  ok = validate('cell', v=>v.length>6) && ok;
+  ok = validate('date', v=>v.length>0) && ok;
+  ok = validate('amount', v=>parseFloat(v)>0) && ok;
+  ok = validate('code', v=>v.length>2) && ok;
+
+  if(!selected) {
+    document.getElementById('bank-err').style.display='block';
+    ok = false;
+  }
+
+  if(!ok) return;
+
+  window.open(selected.url, '_blank');
+}
+</script>
